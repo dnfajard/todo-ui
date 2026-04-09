@@ -26,9 +26,9 @@ export default function Todos() {
 
 
     const loadTodos = async () => {
-      setError(null);
       try {
         const data = await getTodos();
+        setError(null);
         setTodos(data);
       } catch (err) {
         setError(err.message);
@@ -37,6 +37,7 @@ export default function Todos() {
     const handleAddTodo = async () => {
       try {
         const added = await addTodo(newTodo);
+        setError(null);
         setTodos([...todos, added]);
       } catch (err) {
         setError(err.message);
@@ -48,6 +49,7 @@ export default function Todos() {
     const handleLogout = async () => {
       try {
         await logout();
+        setError(null);
         navigate('/login');
       } catch (err) {
         setError(err.message);
@@ -58,6 +60,7 @@ export default function Todos() {
     const handleDeleteTodo = async (id) => {
       try{
           await deleteTodo(id);
+          setError(null);
           setTodos(todos.filter(todo => todo.id !== id));
       } catch (err) {
           setError(err.message);

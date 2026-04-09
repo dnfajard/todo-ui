@@ -9,6 +9,7 @@ export default function Signup() {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [accCreated, setAccCreated] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -44,9 +45,9 @@ export default function Signup() {
 
       // Save token
       localStorage.setItem('token', response.token);
-      
+      setAccCreated(true);
       // Redirect to todos
-      navigate('/todos');
+      //navigate('/todos');
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed. Please try again.');
     } finally {
@@ -77,6 +78,14 @@ export default function Signup() {
             <Alert severity="error" sx={{ mb: 2 }}>
               {error}
             </Alert>
+            
+          )}
+
+          {accCreated && (
+            <Alert severity="success" sx={{ mb: 2 }}>
+              Account created successfully!
+            </Alert>
+            
           )}
 
           <Box component="form" onSubmit={handleSubmit} noValidate>
